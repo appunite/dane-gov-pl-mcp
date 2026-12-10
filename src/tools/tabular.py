@@ -150,13 +150,12 @@ async def get_tabular_resource_metadata(resource_ids: list[int]) -> dict:
     for id in resource_ids:
         data = await _get(f"/resources/{id}/data", params=params)
         meta = data.get("meta", {})
-        data = data.get("data", {})
-        row_data = {}
+        rows = data.get("data", [])
         row_data = {
             "count": meta.get("count", 0),
             "data_schema": meta.get("data_schema", {}),
             "headers_map": meta.get("headers_map", {}),
-            "first_row": data[0].get("attributes", {})
+            "first_row": rows[0].get("attributes", {}) if rows else {}
         }
         result[id] = row_data
     return result
